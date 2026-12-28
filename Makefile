@@ -30,7 +30,7 @@ build/debug/%.o: src/%.c | build/debug
 #   stress:   all window sizes, loads and theme changes, with the sanitizers
 #   terminal: the real program: keys, focus, resizing, restoring the terminal
 #   idle:     contrib/idle.bash in a real shell (skipped without tmux)
-THEMES  := city mountains shooter plasma kart aquarium world dungeon dream station earth volcano desktop
+THEMES  := city mountains shooter plasma kart aquarium world dungeon dream station earth volcano desktop dna
 check: $(THEMES:%=still-%) still-help $(THEMES:%=stress-%) check-terminal check-idle
 
 $(THEMES:%=still-%) still-help: still-%: build/still

@@ -30,6 +30,8 @@ const ThemeEntry themes[] = {
       &theme_desktop, &uni_desktop },
     { "earth", "the real Earth: satellites are CPU cores, upload is rockets, download is capsules",
       &theme_earth, &uni_earth },
+    { "dna", "a DNA strand being read, with your computer's numbers written in it: CPU is speed",
+      &theme_dna, &uni_dna },
 };
 const int nthemes = sizeof themes / sizeof *themes;
 _Static_assert(sizeof themes / sizeof *themes <= MAX_THEMES, "raise MAX_THEMES");

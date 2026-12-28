@@ -19,6 +19,7 @@ static const struct { const char *name; const Theme *ascii, *unicode; } themes[]
     { "volcano", &theme_volcano, &uni_volcano },
     { "desktop", &theme_desktop, &uni_desktop },
     { "earth", &theme_earth, &uni_earth },
+    { "dna", &theme_dna, &uni_dna },
 };
 #define NTHEMES (sizeof themes / sizeof *themes)
 

@@ -2,6 +2,19 @@
 
 Each release's section here is its release notes.
 
+## v0.2.0
+
+A new theme, `dna`: a nanopore sequencer. A motor protein unzips a double helix
+and pulls one strand through a pore in a membrane, where every base changes the
+current in its own way. The strand is not random: it spells your computer's
+readings, four bases each, and the labels under the graph are decoded from it.
+See it with `ndd -t dna`; the `?` key explains how to read it.
+
+The install instructions now say what to do when the shell can't find `ndd`.
+
+Binaries for Linux on x86_64 and arm64 are below. They are static, so there is
+nothing else to install.
+
 ## v0.1.0
 
 The first public release: thirteen themes, each in ASCII and in a detailed

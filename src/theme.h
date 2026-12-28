@@ -21,9 +21,9 @@ typedef struct {
 } Theme;
 
 extern const Theme theme_city, theme_mountains, theme_shooter, theme_plasma, theme_kart,
-                   theme_aquarium, theme_world, theme_dungeon, theme_dream, theme_station, theme_volcano, theme_desktop, theme_earth;
+                   theme_aquarium, theme_world, theme_dungeon, theme_dream, theme_station, theme_volcano, theme_desktop, theme_earth, theme_dna;
 extern const Theme uni_city, uni_mountains, uni_shooter, uni_plasma, uni_kart, uni_aquarium,
-                   uni_world, uni_dungeon, uni_dream, uni_station, uni_volcano, uni_desktop, uni_earth;
+                   uni_world, uni_dungeon, uni_dream, uni_station, uni_volcano, uni_desktop, uni_earth, uni_dna;
 
 /* ---- Helpers (the first ones are defined in util.c) ---------------------- */
 

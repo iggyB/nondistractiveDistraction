@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 A screensaver for the Linux terminal, drawn by what your computer is doing: CPU load, memory,
-disk and network traffic shape the scene. Thirteen themes, each in plain ASCII and in a detailed
+disk and network traffic shape the scene. Fourteen themes, each in plain ASCII and in a detailed
 Unicode version.
 
 **[Try it in your browser](https://iggyb.github.io/nondistractiveDistraction/)**
@@ -15,7 +15,7 @@ Unicode version.
 | | |
 |---|---|
 | ![City](site/shots/city.webp) | ![Aquarium](site/shots/aquarium.webp) |
-| ![Dream](site/shots/dream.webp) | ![Kart](site/shots/kart.webp) |
+| ![Earth](site/shots/earth.webp) | ![Kart](site/shots/kart.webp) |
 
 The command is `ndd`. It is plain C, with no libraries beyond libc and libm, and needs a terminal
 with 256 colours.
@@ -25,9 +25,9 @@ with 256 colours.
 A single file for Linux on x86_64. For arm64, use `aarch64` in the first line.
 
 ```sh
-f=ndd-v0.1.0-x86_64-linux
+f=ndd-v0.2.0-x86_64-linux
 u=https://github.com/iggyB/nondistractiveDistraction
-curl -L --remote-name-all $u/releases/download/v0.1.0/$f.tar.gz{,.sha256}
+curl -L --remote-name-all $u/releases/download/v0.2.0/$f.tar.gz{,.sha256}
 sha256sum -c $f.tar.gz.sha256
 tar xzf $f.tar.gz
 install -D $f/ndd ~/.local/bin/ndd
@@ -53,7 +53,7 @@ ndd -a                    # plain ASCII version, works with any theme
 
 | Option | Meaning |
 |---|---|
-| `-t`, `--theme NAME` | `city`, `mountains`, `shooter`, `plasma`, `kart`, `aquarium`, `world`, `dungeon`, `dream`, `station`, `volcano`, `earth` or `desktop` (default: random, changing now and then) |
+| `-t`, `--theme NAME` | `city`, `mountains`, `shooter`, `plasma`, `kart`, `aquarium`, `world`, `dungeon`, `dream`, `station`, `volcano`, `earth`, `desktop` or `dna` (default: random, changing now and then) |
 | `--every MIN` | minutes per theme, 0 = never change (default: 10, or 0 with `--theme`) |
 | `-u`, `--unicode` | detailed version: Unicode graphics in full colour. The default where `COLORTERM` says that the terminal has full colour and the locale is UTF-8 |
 | `-a`, `--ascii` | plain version: ASCII characters in 256 colours. The default elsewhere |
@@ -110,6 +110,7 @@ The `?` key shows this for the current theme.
 | `volcano` | from a wisp of smoke to a full eruption; each stream of lava is a group of cores | the tide | lava reaching the sea | rain | seabirds |
 | `earth` | each satellite is a core: load makes it fly faster and talk to the ground. Storms and polar lights follow the load as a whole | the ring of small satellites | shooting stars | capsules coming home | rockets |
 | `desktop` | how fast everything is typed and moved around; the monitor shows every core | how many windows are open | the compiler | the dump that scrolls by | picking locks |
+| `dna` | how fast the strand is unzipped and read | how many loose bases float around | DNA wound on spools for storage | fuel for the motor | ions leaving through the pore |
 
 - In a narrow terminal, neighbouring cores share a building or a fish that shows their average.
   Core numbers appear only when every core has its own building.
@@ -121,6 +122,16 @@ The `?` key shows this for the current theme.
   busy core shows as well.
 - Low CPU load and low memory use are exaggerated a little so that they are visible. The status
   line has the true numbers.
+
+### The numbers in the DNA
+
+The strand in `dna` is not random: it spells the readings at the time it came into view, and
+the labels under the graph are read back from it. It repeats `ATG`, as at the start of real genes,
+and then CPU, memory, disk, download and upload, in four bases each. The bases are digits, A=0, C=1,
+G=2 and T=3, worth 64, 16, 4 and 1: `CGAT` is 64 + 32 + 0 + 3 = 99.
+
+CPU and memory are in percent. For the rates, 0 means nothing, and any other number *n* means
+10^((*n* - 1) / 25.4) bytes per second, from 1 B/s to 10 GB/s, so they are right to about 5%.
 
 ## Unicode version
 
@@ -156,6 +167,9 @@ The meaning of each scene stays the same, with much more in it:
   builds, dumps and a coding agent at work. The script is made up, but consistent: the same word
   always means the same thing. The meters, graphs and the clock are real, in its own digits.
   Needs a font with APL symbols, such as DejaVu Sans Mono.
+- **dna**: a nanopore sequencer, a real way of reading DNA. A motor protein unzips the double helix
+  and pulls one strand through a pore in a membrane, where every base changes the current in its own way.
+  The helix has the proportions, the two grooves and the right-handed turn of the real one.
 
 The status line also shows a small bar for every core.
 

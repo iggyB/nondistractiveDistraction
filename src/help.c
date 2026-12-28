@@ -105,6 +105,15 @@ static const Help helps[] = {
         [UPLOAD] = "Rockets from real spaceports." },
       "Day, night and the phase of the moon are the real ones, right now.",
       "=o=\u00a0satellite, (^)\u00a0capsule, A\u00a0rocket, $\u00a0rocket\u00a0to\u00a0the\u00a0moon.", NULL },
+    { "dna", {
+        [CPU] = "How fast the strand is read.",
+        [MEMORY] = "How many loose bases float around.",
+        [DISK] = "DNA wound on spools, to be stored.",
+        [DOWNLOAD] = "Fuel for the motor that unzips it.",
+        [UPLOAD] = "Ions leaving through the pore." },
+      "The strand spells your numbers from some seconds ago. After every ATG come CPU, memory, disk, down and up, four bases each: digits "
+      "with A=0, C=1, G=2 and T=3, worth 64, 16, 4 and 1. So CGAT is 64+32+0+3 = 99. For CPU and memory that is percent.",
+      "*\u00a0fuel, +\u00a0ion, (/|\\)\u00a0spool.", NULL },
     { "desktop", {
         [CPU] = "How fast everything is typed and moved.",
         [MEMORY] = "How many windows are open.",

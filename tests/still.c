@@ -27,6 +27,7 @@ static const struct { const char *name; const Theme *theme; bool unicode; } them
     { "volcano", &theme_volcano, false }, { "volcano", &uni_volcano, true },
     { "desktop", &theme_desktop, false }, { "desktop", &uni_desktop, true },
     { "earth", &theme_earth, false }, { "earth", &uni_earth, true },
+    { "dna", &theme_dna, false }, { "dna", &uni_dna, true },
 };
 /* fps: 0 = the theme's own; 1 = the window does not have the focus. */
 static const struct { const char *name; float cpu, mem, down, up, disk, hour; int fps; } loads[] = {

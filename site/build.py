@@ -25,6 +25,7 @@ OUT = os.path.join(SITE, "public")
 REPO = "https://github.com/iggyB/nondistractiveDistraction"
 URL = "https://iggyb.github.io/nondistractiveDistraction/"
 ROWS = ["CPU", "Memory", "Disk", "Download", "Upload"]
+TITLES = {"dna": "DNA"}         # names that are not just a word with a capital
 COPY = ["style.css", "screen.js", "page.js", "favicon.svg", "fonts", "shots"]
 
 
@@ -70,7 +71,7 @@ def fill(page, data):
         gallery += (
             f'<article><button data-theme="{t["name"]}" data-up>'
             f'<img src="shots/{t["name"]}.webp" width="1440" height="720" loading="lazy" alt="">'
-            f'<h3>{t["name"].capitalize()}</h3></button><p>{e(sentence(t["desc"]))}.</p>'
+            f'<h3>{TITLES.get(t["name"], t["name"].capitalize())}</h3></button><p>{e(sentence(t["desc"]))}.</p>'
             f"<details><summary>How to read it</summary><dl>{rows}</dl>{notes}</details></article>\n")
     values = {"PICKER": picker, "LOADS": loads, "GALLERY": gallery, "VERSION": data["version"], "REPO": REPO,
               "URL": URL, "DATA": json.dumps(themes, ensure_ascii=False).replace("</", "<\\/")}
