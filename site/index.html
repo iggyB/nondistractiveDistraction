@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nondistractiveDistraction</title>
+<meta name="description" content="A terminal screensaver for Linux, drawn by what your computer is doing: CPU, memory, disk and network traffic shape thirteen scenes.">
+<meta property="og:title" content="nondistractiveDistraction">
+<meta property="og:description" content="A terminal screensaver for Linux, drawn by what your computer is doing.">
+<meta property="og:image" content="{{URL}}shots/volcano.webp">
+<meta name="theme-color" content="#262b3f">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>nondistractiveDistraction</h1>
+  <p>A screensaver for the Linux terminal, drawn by what your computer is doing.</p>
+  <nav>
+    <a href="#install">Install</a>
+    <a href="#themes">Themes</a>
+    <a href="{{REPO}}">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<section class="show" aria-label="Try it">
+  <div id="stage">
+    <img src="shots/city.webp" alt="A city at night, drawn with characters: every building is a CPU core.">
+    <canvas id="screen" tabindex="0" role="img"></canvas>
+  </div>
+
+  <div class="desk">
+    <canvas id="spill" width="32" height="2" aria-hidden="true"></canvas>
+    <div class="picker" role="group" aria-label="Theme">{{PICKER}}</div>
+
+    <div class="loads">{{LOADS}}</div>
+
+    <div class="switches">
+      <fieldset>
+        <legend class="hidden">Version</legend>
+        <label><input type="radio" name="version" value="unicode" checked> Unicode</label>
+        <label><input type="radio" name="version" value="ascii"> ASCII</label>
+      </fieldset>
+      <button id="explain" aria-pressed="false">Explain this scene</button>
+      <button id="vary" aria-pressed="true">Vary the load</button>
+      <button id="pause">Pause</button>
+    </div>
+    <p class="aside">This is the real program, running in your browser. A web page can’t see how busy
+    your computer is, so here you play that part. In your terminal, ndd reads the actual numbers.</p>
+  </div>
+</section>
+
+<section class="text" id="install">
+  <h2>Install</h2>
+  <div>
+    <p>One file, with nothing else to install. This is for Linux on x86_64; for arm64, use
+    <code>aarch64</code> in the first line.</p>
+    <div class="code"><button data-copy hidden>Copy</button><pre><code>f=ndd-v{{VERSION}}-x86_64-linux
+u={{REPO}}
+curl -L --remote-name-all $u/releases/download/v{{VERSION}}/$f.tar.gz{,.sha256}
+sha256sum -c $f.tar.gz.sha256
+tar xzf $f.tar.gz
+install -D $f/ndd ~/.local/bin/ndd
+install -Dm644 $f/idle.bash ~/.local/share/ndd/idle.bash</code></pre></div>
+    <p>Or build it. It is plain C, and needs only a compiler and <code>make</code>.</p>
+    <div class="code"><button data-copy hidden>Copy</button><pre><code>git clone {{REPO}}
+cd nondistractiveDistraction
+make install    # to ~/.local/bin</code></pre></div>
+  </div>
+</section>
+
+<section class="text">
+  <h2>Run</h2>
+  <div>
+    <dl class="commands">
+      <dt><code>ndd</code></dt><dd>A random theme, and a new one every ten minutes.</dd>
+      <dt><code>ndd -a</code></dt><dd>The ASCII version. Without this, ndd shows the Unicode version if your terminal says it has full colour.</dd>
+      <dt><code>ndd -u</code></dt><dd>The Unicode version, whatever the terminal says.</dd>
+      <dt><code>ndd -t volcano</code></dt><dd>One theme, for as long as you like.</dd>
+      <dt><code>ndd --demo</code></dt><dd>Made-up load, to see everything a theme can do.</dd>
+    </dl>
+    <dl class="commands keys">
+      <dt><kbd>?</kbd></dt><dd>Explains the scene, with the numbers of the moment.</dd>
+      <dt><kbd>n</kbd></dt><dd>Goes to the next theme.</dd>
+      <dt><kbd>i</kbd></dt><dd>Hides the line with the numbers, or brings it back.</dd>
+      <dt><kbd>q</kbd></dt><dd>Exits. So does any other key.</dd>
+    </dl>
+    <p>The first three also work here, when you click the screen above.</p>
+  </div>
+</section>
+
+<section class="text">
+  <h2>Let it start by itself</h2>
+  <div>
+    <p>ndd can start when a bash prompt has been left alone for a while. It never starts while a
+    command is running, and what you had typed is still there afterwards. With ndd
+    installed, add this to <code>~/.bashrc</code>:</p>
+    <div class="code"><button data-copy hidden>Copy</button><pre><code>NDD_IDLE=300            # seconds
+NDD_ARGS=(--every 5)    # options, if any
+source ~/.local/share/ndd/idle.bash</code></pre></div>
+    <p>This page does the same. Leave it alone for a minute and a half.</p>
+  </div>
+</section>
+
+<section class="text">
+  <h2>Easy on the computer</h2>
+  <div>
+    <p>A program that shows how busy a computer is should not be what keeps it busy. ndd is written
+    in C without libraries, sends only the characters that changed, and draws one frame a second while
+    its window is not in use.</p>
+    <p>Nothing on screen stays the same for more than 30 seconds, so it can’t burn in. A test checks
+    that for every theme.</p>
+  </div>
+</section>
+
+<section class="wide">
+  <h2>Two versions of everything</h2>
+  <div class="pair">
+    <figure><img src="shots/volcano-ascii.webp" width="1440" height="720" loading="lazy" alt="An erupting volcano drawn with plain ASCII characters."><figcaption>ASCII, for any terminal with 256 colours and for slow connections: <code>ndd -a</code></figcaption></figure>
+    <figure><img src="shots/volcano.webp" width="1440" height="720" loading="lazy" alt="The same volcano drawn with Unicode blocks in full colour."><figcaption>Unicode, for terminals with full colour: <code>ndd -u</code></figcaption></figure>
+  </div>
+</section>
+
+<section class="wide" id="themes">
+  <h2>Thirteen themes</h2>
+  <p>In every one, the scene reads the same five things: CPU, memory, disk, download and upload.</p>
+  <div class="gallery">{{GALLERY}}</div>
+</section>
+</main>
+
+<footer>
+  <p>Version {{VERSION}}, under the MIT license. <a href="{{REPO}}">Source</a>, <a href="{{REPO}}/issues">problems and ideas</a>, <a href="{{REPO}}/blob/main/CHANGELOG.md">changes</a>.</p>
+  <p>This page loads nothing from other sites, and doesn’t track you.</p>
+</footer>
+
+<script type="application/json" id="theme-data">{{DATA}}</script>
+<script type="module" src="page.js"></script>
+</body>
+</html>

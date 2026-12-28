@@ -1,0 +1,5 @@
+build/
+/ndd
+/ndd-debug
+/site/public/
+__pycache__/

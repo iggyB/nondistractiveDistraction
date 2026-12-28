@@ -1,0 +1,167 @@
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url(fonts/familjen-grotesk.woff2) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DejaVu Sans Mono";
+  src: url(fonts/dejavu-sans-mono.woff2) format("woff2");
+  font-display: swap;
+}
+
+/* A room in the evening, lit by the screen. The five reading colours are the ones of
+   the panel that ndd shows for the ? key. */
+:root {
+  --room: #262b3f;
+  --shade: #1b1f30;
+  --paper: #efeae0;
+  --soft: #b9bccb;
+  --line: #4a5170;
+  --CPU: #ff8c5a;
+  --Memory: #64b0ff;
+  --Disk: #e0b460;
+  --Download: #78d68c;
+  --Upload: #d08cf0;
+  --edge: clamp(1.1rem, 4vw, 4rem);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  background: var(--room);
+  color: var(--paper);
+  font: 400 1.125rem/1.55 "Familjen Grotesk", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+h1, h2, h3, p, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0; }
+h1, h2, h3 { font-weight: 600; line-height: 1.1; text-wrap: balance; }
+h2 { font-size: 1.75rem; letter-spacing: -0.01em; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-color: var(--soft); }
+a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+code, kbd, pre { font-family: "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+:focus-visible { outline: 3px solid var(--Memory); outline-offset: 3px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* ---- Top ---- */
+.top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0.35rem 2rem;
+  padding: 1.5rem var(--edge) 1.4rem;
+}
+.top h1 { font-size: clamp(1.65rem, 4.6vw, 4rem); letter-spacing: -0.035em; font-weight: 500; }
+.top p { grid-row: 2; font-size: clamp(1.05rem, 1.5vw, 1.3rem); color: var(--soft); }
+.top nav { grid-row: 2; display: flex; gap: 1.5rem; }
+
+/* ---- Screen and desk ---- */
+#stage { position: relative; height: clamp(300px, 50vh, 760px); overflow: hidden; background: #0c0f18; }
+#stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#screen { position: absolute; top: 0; left: 0; opacity: 0; }
+#screen:focus-visible { outline-offset: -3px; }
+.live #screen { opacity: 1; }
+.live #stage img { display: none; }
+
+.desk { position: relative; padding: 1.1rem var(--edge) 3.5rem; isolation: isolate; overflow: clip; }
+#spill {
+  position: absolute; z-index: -1; top: 0; left: -5%; width: 110%; height: 26rem;
+  opacity: 0.34; filter: blur(28px) saturate(1.5);
+  mask-image: linear-gradient(#000, transparent);
+}
+
+.picker { display: flex; flex-wrap: wrap; gap: 0.1rem 1.35rem; }
+.picker button { padding: 0.3rem 0; border-bottom: 3px solid transparent; color: var(--paper); }
+.picker button:hover { border-color: var(--line); }
+.picker button[aria-pressed=true] { border-color: var(--paper); font-weight: 600; }
+
+.loads { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem 2rem; margin-top: 1.4rem; }
+.load { --c: var(--CPU); display: block; }
+.load .name { display: flex; justify-content: space-between; font-weight: 600; }
+.load output { font-variant-numeric: tabular-nums; color: var(--c); }
+.load .means { display: block; color: var(--paper); font-size: 1rem; line-height: 1.4; }
+.load input {
+  appearance: none; display: block; width: 100%; height: 2rem; margin: 0; background: none; cursor: grab;
+}
+.load input:active { cursor: grabbing; }
+.load input::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--c) calc(var(--v, 0) * 100%), var(--line) 0);
+}
+.load input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line); }
+.load input::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--c); }
+.load input::-webkit-slider-thumb {
+  appearance: none; width: 14px; height: 26px; margin-top: -10px; border-radius: 4px; background: var(--c); border: 2px solid var(--shade);
+}
+.load input::-moz-range-thumb { width: 10px; height: 22px; border-radius: 4px; background: var(--c); border: 2px solid var(--shade); }
+
+.switches { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 1.8rem; }
+.switches fieldset { display: flex; border: 1px solid var(--soft); border-radius: 6px; overflow: hidden; }
+.switches label { padding: 0.35rem 0.9rem; cursor: pointer; }
+.switches label input { position: absolute; opacity: 0; }
+.switches label:has(:checked) { background: var(--paper); color: var(--shade); }
+.switches fieldset:has(:focus-visible) { outline: 3px solid var(--Memory); outline-offset: 3px; }
+.switches button { padding: 0.35rem 0.9rem; border: 1px solid var(--soft); border-radius: 6px; }
+.switches button:hover { border-color: var(--paper); }
+.switches button[aria-pressed=true] { background: var(--paper); border-color: var(--paper); color: var(--shade); }
+.aside { max-width: 62ch; margin-top: 1.2rem; }
+
+/* ---- Text ---- */
+.text { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.4fr); gap: 1rem 3rem; padding: 2.6rem var(--edge); }
+.text > div { max-width: 46rem; }
+.text p + p, .text p + dl, .text dl + dl, .text dl + p, .text .code + p { margin-top: 1.1rem; }
+.code { position: relative; margin-top: 0.8rem; background: var(--shade); border-radius: 6px; }
+.code pre { margin: 0; padding: 1rem 1.2rem; overflow-x: auto; line-height: 1.6; }
+.code button { position: absolute; top: 0.45rem; right: 0.45rem; padding: 0.1rem 0.7rem; background: var(--room); border-radius: 4px; font-size: 0.95rem; }
+.code button:hover { background: var(--line); }
+.commands { display: grid; grid-template-columns: 11rem 1fr; gap: 0.55rem 1.5rem; }
+.keys { grid-template-columns: 2rem 1fr; }
+kbd { display: inline-block; min-width: 1.9em; text-align: center; border: 1px solid var(--soft); border-bottom-width: 3px; border-radius: 4px; }
+
+/* ---- Pictures ---- */
+.wide { padding: 2.6rem var(--edge); }
+.wide > p { margin-top: 0.6rem; color: var(--soft); }
+.wide img { display: block; width: 100%; height: auto; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 1.4rem calc(-1 * var(--edge)) 0; }
+.pair figcaption { padding: 0.6rem var(--edge) 0; }
+.gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.6rem 2rem; margin-top: 1.8rem; }
+.gallery article { grid-column: span 2; }
+.gallery article:nth-child(-n + 4) { grid-column: span 3; }
+.gallery h3 { margin-top: 0.8rem; font-size: 1.3rem; }
+.gallery article > button { display: block; width: 100%; text-align: left; }
+.gallery article > button:hover h3 { text-decoration: underline; text-underline-offset: 0.2em; }
+.gallery p { margin-top: 0.2rem; color: var(--soft); }
+.gallery details { margin-top: 0.4rem; }
+.gallery summary { cursor: pointer; width: max-content; }
+.gallery dl { display: grid; grid-template-columns: 6.2rem 1fr; gap: 0.35rem 0.8rem; margin-top: 0.6rem; font-size: 1rem; line-height: 1.4; }
+.gallery dt { color: var(--c); font-weight: 600; }
+.gallery details p { font-size: 1rem; margin-top: 0.7rem; }
+
+footer { padding: 2.6rem var(--edge) 3rem; background: var(--shade); color: var(--soft); }
+footer p + p { margin-top: 0.4rem; }
+
+/* ---- Nobody here ---- */
+.away { overflow: hidden; cursor: none; }
+.away #stage { position: fixed; inset: 0; z-index: 10; height: auto; }
+
+@media (max-width: 1000px) {
+  .loads { grid-template-columns: 1fr 1fr; }
+  .gallery article, .gallery article:nth-child(-n + 4) { grid-column: span 3; }
+}
+@media (max-width: 680px) {
+  .top { grid-template-columns: 1fr; }
+  .top nav { grid-row: 3; margin-top: 0.4rem; }
+  .text { grid-template-columns: minmax(0, 1fr); }
+  .pair, .loads { grid-template-columns: 1fr; }
+  .loads { gap: 0.9rem; }
+  .gallery article, .gallery article:nth-child(-n + 4) { grid-column: span 6; }
+  .commands:not(.keys) { grid-template-columns: 1fr; gap: 0; }
+  .commands:not(.keys) dd { margin-bottom: 0.7rem; }
+  #stage { height: 46vh; }
+  .code pre { padding-top: 2.7rem; }
+}

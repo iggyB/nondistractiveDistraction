@@ -1,0 +1,13 @@
+# Changelog
+
+Each release's section here is its release notes.
+
+## v0.1.0
+
+The first public release: thirteen themes, each in ASCII and in a detailed
+Unicode version (the default in terminals with full colour), shaped by CPU load, memory, disk and network traffic. The `?`
+key explains the theme on screen, and a small script for bash starts ndd when a
+prompt has been left alone.
+
+Binaries for Linux on x86_64 and arm64 are below. They are static, so there is
+nothing else to install.
