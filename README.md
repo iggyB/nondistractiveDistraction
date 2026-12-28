@@ -41,6 +41,8 @@ make
 make install              # to ~/.local/bin; PREFIX=/usr/local for everyone
 ```
 
+If your shell can't find `ndd`, log out and back in, or run `~/.local/bin/ndd`.
+
 ## Run
 
 ```sh
