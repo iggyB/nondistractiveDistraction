@@ -25,9 +25,9 @@ with 256 colours.
 A single file for Linux on x86_64. For arm64, use `aarch64` in the first line.
 
 ```sh
-f=ndd-v0.2.0-x86_64-linux
+f=ndd-v0.2.1-x86_64-linux
 u=https://github.com/iggyB/nondistractiveDistraction
-curl -L --remote-name-all $u/releases/download/v0.2.0/$f.tar.gz{,.sha256}
+curl -L --remote-name-all $u/releases/download/v0.2.1/$f.tar.gz{,.sha256}
 sha256sum -c $f.tar.gz.sha256
 tar xzf $f.tar.gz
 install -D $f/ndd ~/.local/bin/ndd

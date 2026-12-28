@@ -1,6 +1,5 @@
 /* ASCII desktop. See desktop.h for what drives it. */
 #include "desktop.h"
-#include "noise.h"
 
 static const Skin skin = {
     .glyph = {
@@ -27,8 +26,6 @@ static void ascii_desktop_init(int w, int h, const Stats *s)
 static void desktop_frame(Canvas *c, const Stats *s, float dt)
 {
     desktop_step(s, dt);
-    for (int i = 0; i < c->w * c->h / 14; i++)          /* the wallpaper: a slow drift of dust */
-        put(c, wrap(cell(hash(i, 1) * (float)c->w + desktop.clock * (0.3f + 0.6f * hash(i, 2))), c->w), (int)(hash(i, 3) * (float)c->h), i % 5 ? '.' : ':', (uint8_t)(17 + i % 4));
     desktop_draw(c, s, &skin);
 }
 

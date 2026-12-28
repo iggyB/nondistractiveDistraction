@@ -1,7 +1,5 @@
 /* Unicode desktop. See desktop.h for what drives it. */
 #include "desktop.h"
-#include "gfx.h"
-#include "noise.h"
 
 static const Skin skin = {
     .fine = true,
@@ -23,49 +21,21 @@ static const Skin skin = {
     .pointer = 0x25e4,
 };
 
-static Rgb  *paper;                 /* the wallpaper, refreshed now and then */
-static float paper_due;
-
 static void uni_desktop_init(int w, int h, const Stats *s)
 {
-    gfx_init(w, h);
-    FREE(paper);
     desktop_init(w, h, s);
-}
-
-static void draw_wallpaper(float dt)
-{
-    float t = desktop.clock;
-
-    if (paper && (paper_due -= dt) > 0) {
-        gfx_load(paper);
-        return;
-    }
-    paper_due = 0.4f;
-    for (int y = 0; y < gfx.h; y++)
-        for (int x = 0; x < gfx.w; x++) {
-            float u = (float)x / (float)gfx.w, v = (float)y / (float)gfx.h;
-            float n = noise2((float)x * 0.018f + t * 0.12f, (float)y * 0.04f - t * 0.05f, 3), m = noise2((float)x * 0.03f - t * 0.10f, (float)y * 0.06f, 9);
-            float fold = fabsf(sinf(6 * (u + v) + 5 * n + t * 0.10f));
-            Rgb   c = mix(mix(RGB(24, 16, 62), RGB(16, 66, 104), clampf(v + n - 0.4f, 0, 1)), RGB(170, 52, 120), clampf(m * 1.7f - 0.75f, 0, 0.8f));
-            c = mix(c, RGB(250, 150, 110), fold > 0.94f ? 0.35f : 0);
-            gfx.px[y * gfx.w + x] = c;
-        }
-    gfx_save(&paper);
 }
 
 static void uni_desktop_frame(Canvas *c, const Stats *s, float dt)
 {
     desktop_step(s, dt);
-    draw_wallpaper(dt);
-    gfx_present(c);
+    for (int i = 0; i < c->w * c->h; i++)               /* plain black: enough goes on in the windows */
+        c->cells[i] = (Cell){ ' ', COLOUR_RGB, COLOUR_RGB };
     desktop_draw(c, s, &skin);
 }
 
 static void uni_desktop_release(void)
 {
-    FREE(paper);
-    gfx_release();
 }
 
 const Theme uni_desktop = { 15, uni_desktop_init, uni_desktop_frame, uni_desktop_release };

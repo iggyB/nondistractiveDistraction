@@ -2,6 +2,14 @@
 
 Each release's section here is its release notes.
 
+## v0.2.1
+
+The `desktop` theme has a plain black background: enough goes on in its windows.
+The Unicode version loses its wallpaper and the ASCII version its drifting dust.
+
+Binaries for Linux on x86_64 and arm64 are below. They are static, so there is
+nothing else to install.
+
 ## v0.2.0
 
 A new theme, `dna`: a nanopore sequencer. A motor protein unzips a double helix
